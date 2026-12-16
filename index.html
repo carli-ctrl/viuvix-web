@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIUVIX — Smart Space Platform · your space, always.</title>
+  <meta name="description" content="viuvix Smart Space: native Android spatial OS (viuvix os), passive 1080p Micro-OLED eyewear (viuvix view), BLE postural & thermal comfort (viuvix pulse), and proximity B2B SaaS (viuvix partners)." />
+  <meta name="theme-color" content="#000000" />
+  <style>
+    :root {
+      --bg: #000000;
+      --chrome: #0A0B0E;
+      --chrome-border: #23201A;
+      --card: #15171F;
+      --card-active: #1F1C16;
+      --cream: #F5EFE6;
+      --muted: #9E988E;
+      --gold: #C9A96E;
+      --gold-bright: #EAC987;
+      --green: #69C99B;
+      --navy: #1E3557;
+      --navy-deep: #101D30;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--cream);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 11, 14, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--chrome-border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 15px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wordmark {
+      font-size: 1.25rem;
+      font-weight: 300;
+      letter-spacing: 0.38em;
+      color: var(--cream);
+      text-transform: uppercase;
+    }
+
+    .cat-pill {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      border: 1px solid rgba(201, 169, 110, 0.45);
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: lowercase;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      text-transform: lowercase;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-bright);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--chrome-border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--bg);
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 84px 0 68px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(201, 169, 110, 0.13) 0%, rgba(0, 0, 0, 0) 62%);
+      border-bottom: 1px solid var(--chrome-border);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--chrome);
+      border: 1px solid var(--chrome-border);
+      border-radius: 999px;
+      padding: 6px 15px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px rgba(105, 201, 155, 0.75);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+      max-width: 880px;
+      margin-bottom: 16px;
+    }
+
+    .hero-slogan {
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      font-style: italic;
+      color: var(--gold-bright);
+      letter-spacing: 0.08em;
+      margin-bottom: 22px;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 13px 24px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-bright);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--card);
+      color: var(--cream);
+      font-weight: 500;
+      font-size: 0.9rem;
+      padding: 13px 24px;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--card-active);
+    }
+
+    .metrics-strip {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .metric-box {
+      background: var(--chrome);
+      border: 1px solid var(--chrome-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .metric-val {
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .metric-lbl {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Section Headers */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--chrome-border);
+    }
+
+    .sec-eyebrow {
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      text-transform: lowercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .sec-title {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 300;
+      margin-bottom: 12px;
+    }
+
+    .sec-desc {
+      color: var(--muted);
+      max-width: 740px;
+      font-size: 0.98rem;
+      margin-bottom: 40px;
+    }
+
+    /* Product Ecosystem Grid */
+    .eco-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .eco-card {
+      background: var(--card);
+      border: 1px solid var(--chrome-border);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .eco-card:hover {
+      background: var(--card-active);
+      border-color: var(--gold);
+    }
+
+    .eco-card.highlight {
+      border-color: rgba(201, 169, 110, 0.65);
+    }
+
+    .eco-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .eco-name {
+      font-size: 1.18rem;
+      font-weight: 500;
+      color: var(--cream);
+      letter-spacing: 0.02em;
+    }
+
+    .eco-tag {
+      font-size: 0.72rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--chrome);
+      border: 1px solid var(--chrome-border);
+      color: var(--gold-bright);
+    }
+
+    .eco-body {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .eco-specs {
+      font-size: 0.78rem;
+      color: var(--gold);
+      border-top: 1px solid var(--chrome-border);
+      padding-top: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    /* B2B viuvix partners Navy + Gold Section */
+    .partners-section {
+      background: linear-gradient(180deg, rgba(16, 29, 48, 0.55) 0%, rgba(0, 0, 0, 1) 100%);
+    }
+
+    .verticals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .vert-card {
+      background: linear-gradient(145deg, var(--navy) 0%, var(--navy-deep) 100%);
+      border: 1px solid rgba(234, 201, 135, 0.55);
+      border-radius: 15px;
+      padding: 20px;
+    }
+
+    .vert-num {
+      font-size: 0.72rem;
+      color: var(--gold-bright);
+      letter-spacing: 0.14em;
+      margin-bottom: 6px;
+    }
+
+    .vert-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 8px;
+      text-transform: lowercase;
+    }
+
+    .vert-text {
+      font-size: 0.84rem;
+      color: rgba(245, 239, 230, 0.78);
+    }
+
+    .portal-banner {
+      background: var(--chrome);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .portal-banner h3 {
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .portal-banner p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    /* ODM, Compliance & Corporate Section */
+    .corp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .corp-card {
+      background: var(--chrome);
+      border: 1px solid var(--chrome-border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .corp-card h3 {
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+    }
+
+    .corp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .corp-list li strong {
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    /* Footer */
+    footer {
+      padding: 44px 0 56px;
+      background: var(--chrome);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .safety-note {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--chrome-border);
+      font-size: 0.76rem;
+      color: #7D786F;
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        padding: 54px 0 48px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="#" class="wordmark">VIUVIX</a>
+        <span class="cat-pill">smart space</span>
+      </div>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#ecosystem" data-i18n="nav_eco">ecosystem</a>
+          <a href="#partners" data-i18n="nav_partners">viuvix partners</a>
+          <a href="#enterprise" data-i18n="nav_odm">odm &amp; enterprise</a>
+          <a href="#contact" data-i18n="nav_contact">contact</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
+          <button class="lang-btn" onclick="setLang('es')" id="btn-es">ES</button>
+          <button class="lang-btn" onclick="setLang('pt')" id="btn-pt">PT</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span data-i18n="hero_badge">viuvix os native android spatial core · b2b &amp; odm partner rollout</span>
+        </div>
+        <h1 data-i18n="hero_title">Integrated multisensory technology to transform every moment into a private 150" space.</h1>
+        <p class="hero-slogan" data-i18n="hero_slogan">“your space, always.”</p>
+        <p class="hero-lead" data-i18n="hero_lead">
+          viuvix turns any compatible Android smartphone into the sole processing brain and pure-black OLED blind touchpad for ultra-light passive Micro-OLED eyewear, synchronized BLE postural comfort, and proximity-triggered B2B hospitality portals.
+        </p>
+        <div class="cta-row">
+          <a href="mailto:partners@viuvix.com?subject=VIUVIX%20Enterprise%20%2F%20ODM%20Inquiry" class="btn-primary">
+            <span data-i18n="cta_primary">enterprise &amp; odm inquiries</span>
+          </a>
+          <a href="#partners" class="btn-secondary">
+            <span data-i18n="cta_secondary">viuvix partners · slot #1 saas</span>
+          </a>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-box">
+            <div class="metric-val">1920 × 1080 2D</div>
+            <div class="metric-lbl" data-i18n="m1">Dual Sony Micro-OLED optical workspace · zero battery on head</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">viuvix os</div>
+            <div class="metric-lbl" data-i18n="m2">Native Android dual-screen engine, 16:9 widescreen &amp; B2B PIN Kiosk</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">BLE GATT Sync</div>
+            <div class="metric-lbl" data-i18n="m3">Coordinated postural &amp; graphene thermal comfort (4-4-6 offline calm)</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val">US LLC Structure</div>
+            <div class="metric-lbl" data-i18n="m4">Centralized IP licensing, global SaaS &amp; direct Shenzhen/HK supply chain</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modular Ecosystem -->
+    <section id="ecosystem">
+      <div class="container">
+        <div class="sec-eyebrow" data-i18n="eco_eyebrow">modular architecture · v1.4</div>
+        <h2 class="sec-title" data-i18n="eco_title">One spatial software core. Purpose-built passive &amp; BLE modules.</h2>
+        <p class="sec-desc" data-i18n="eco_desc">
+          By consolidating computing and blind haptic navigation inside the smartphone, viuvix eliminates external proprietary controllers while maintaining low regulatory friction across global markets.
+        </p>
+
+        <div class="eco-grid">
+          <div class="eco-card highlight">
+            <div>
+              <div class="eco-top">
+                <span class="eco-name">viuvix os</span>
+                <span class="eco-tag" data-i18n="tag_active">native android</span>
+              </div>
+              <p class="eco-body" data-i18n="c_os_desc">
+                Proprietary dual-display spatial operating system. Features a pure-black (#000000) OLED blind touchpad calibrated for one-hand vertical grip, automatic 16:9 widescreen orchestration, offline cinema &amp; calm landscapes, BYO-AI bridge, and 4-digit PIN B2B Kiosk Mode.
+              </p>
+            </div>
+            <div class="eco-specs">Flutter + Kotlin Native · Dual-Display Presentation · Zero Cloud Token Cost</div>
+          </div>
+
+          <div class="eco-card highlight">
+            <div>
+              <div class="eco-top">
+                <span class="eco-name">viuvix view</span>
+                <span class="eco-tag" data-i18n="tag_optics">passive usb-c</span>
+              </div>
+              <p class="eco-body" data-i18n="c_view_desc">
+                100% passive tethered eyewear powered via 5V USB-C DisplayPort Alt Mode. Equipped with genuine Sony Micro-OLED 1080p panels, independent 0.0D to -5.0D myopia dials, directional open-ear audio, USB voice microphone, and reinforced detachable USB-C cable.
+              </p>
+            </div>
+            <div class="eco-specs">70–85 g · No Internal Battery or Radio · IEC 62471 / FCC Part 15B / CE-EMC</div>
+          </div>
+
+          <div class="eco-card">
+            <div>
+              <div class="eco-top">
+                <span class="eco-name">viuvix link</span>
+                <span class="eco-tag" data-i18n="tag_power">charge &amp; play</span>
+              </div>
+              <p class="eco-body" data-i18n="c_link_desc">
+                Matte aluminum passive USB-C power-and-video splitter delivering uninterrupted 1080p DisplayPort video to viuvix view while simultaneously fast-charging the host smartphone up to 65W PD on long-haul flights or workdays.
+              </p>
+            </div>
+            <div class="eco-specs">USB-C DP Alt Mode + PD 65W Pass-Through · Battery-Free</div>
+          </div>
+
+          <div class="eco-card">
+            <div>
+              <div class="eco-top">
+                <span class="eco-name">viuvix pulse neck</span>
+                <span class="eco-tag">ble comfort</span>
+              </div>
+              <p class="eco-body" data-i18n="c_neck_desc">
+                360° ergonomic anti-head-drop collar with adjustable chin support, passive vertical air-gap cooling channels in Ice-Silk fabric, quick-release breakaway seat strap (&gt;5 kg), silent micro-vibration, and NTC-regulated graphene nape warmth.
+              </p>
+            </div>
+            <div class="eco-specs">BLE GATT Sync · NTC ≤ 44°C Hardware Cutoff (20 min) · FCC / CE / UN38.3</div>
+          </div>
+
+          <div class="eco-card">
+            <div>
+              <div class="eco-top">
+                <span class="eco-name">viuvix pulse duo</span>
+                <span class="eco-tag" data-i18n="tag_5in1">5-in-1 wireless</span>
+              </div>
+              <p class="eco-body" data-i18n="c_duo_desc">
+                Flat-pack wireless twin bands (~320 g pair, 18–48 cm fit) with dorsal Top-Pod electronics capsule (zero circuitry under the sole). Delivers quiet sequential waves and gentle graphene warmth across feet/arches (over socks), calves, thighs, forearms, or shoulders.
+              </p>
+            </div>
+            <div class="eco-specs">Over-Clothing B2B Hygiene · Top-Pod Impact Protection · UN38.3 Certified</div>
+          </div>
+
+          <div class="eco-card">
+            <div>
+              <div class="eco-top">
+                <span class="eco-name">viuvix spot + care</span>
+                <span class="eco-tag">b2b proximity</span>
+              </div>
+              <p class="eco-body" data-i18n="c_spot_desc">
+                viuvix spot pairs pre-certified multi-year BLE micro-beacons and tabletop NFC/QR acrylic plates for instant venue detection (plus zero-hardware cabin W-IFE in aviation). viuvix care supplies hypoallergenic disposable B2B hygiene kits.
+              </p>
+            </div>
+            <div class="eco-specs">BLE 5.1 / NFC / QR · Phase 2 Expansion: pulse lumbar &amp; viuvix shade</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B2B viuvix partners Slot #1 -->
+    <section id="partners" class="partners-section">
+      <div class="container">
+        <div class="sec-eyebrow" data-i18n="p_eyebrow">viuvix.com/partners · proximity b2b saas</div>
+        <h2 class="sec-title" data-i18n="p_title">Exclusive Slot #1 for real physical spaces. Zero permanent ads.</h2>
+        <p class="sec-desc" data-i18n="p_desc">
+          When a guest enters a subscribed venue, viuvix os elevates that host's live service portal to Slot #1 in institutional Navy &amp; Champagne Gold—and restores a 100% clean personal desktop the moment they leave.
+        </p>
+
+        <div class="verticals-grid">
+          <div class="vert-card">
+            <div class="vert-num">01 · W-IFE / QR</div>
+            <div class="vert-title" data-i18n="v1_t">airlines · in-flight</div>
+            <p class="vert-text" data-i18n="v1_d">Zero aircraft hardware. Hybrid W-IFE catalog, crew PA Priority Mode, onboard bar &amp; duty free, and connecting gate status.</p>
+          </div>
+          <div class="vert-card">
+            <div class="vert-num">02 · VIUVIX SPOT</div>
+            <div class="vert-title" data-i18n="v2_t">vip lounges · airport</div>
+            <p class="vert-text" data-i18n="v2_d">Silent lens boarding alerts, live flight board, seat-delivered dining &amp; bar orders, shower suites, and pre-flight calm.</p>
+          </div>
+          <div class="vert-card">
+            <div class="vert-num">03 · VIUVIX SPOT</div>
+            <div class="vert-title" data-i18n="v3_t">5★ &amp; boutique hotels</div>
+            <p class="vert-text" data-i18n="v3_d">In-room wellness, ceiling cinema with silent warm light alarm, gourmet room service, spa upgrades, and secure check-out guest wipe.</p>
+          </div>
+          <div class="vert-card">
+            <div class="vert-num">04 · SPOT + CARE</div>
+            <div class="vert-title" data-i18n="v4_t">waiting lounges</div>
+            <p class="vert-text" data-i18n="v4_d">Premium dental, medical, aesthetic &amp; private banking lounges. Stress-free silent turn alerts, 4-4-6 offline calm, and sanitized Kiosk kits.</p>
+          </div>
+          <div class="vert-card">
+            <div class="vert-num">05 · PARK MODE</div>
+            <div class="vert-title" data-i18n="v5_t">automotive · mobility</div>
+            <p class="vert-text" data-i18n="v5_d">Strictly for passengers or parked/charging EVs. Anti-motion-sickness frame, EV wait timer, interactive manual, and on-demand roadside help.</p>
+          </div>
+        </div>
+
+        <div class="portal-banner">
+          <div>
+            <h3 data-i18n="portal_h">viuvix partners SaaS Intranet (Pilot Access)</h3>
+            <p data-i18n="portal_p">Subscribed enterprise operators manage live menus, service links, and anonymous session metrics in real time without app recompilation. Request B2B pilot credentials below.</p>
+          </div>
+          <a href="mailto:partners@viuvix.com?subject=B2B%20Pilot%20Access%20Request%20%E2%80%94%20viuvix%20partners" class="btn-primary">
+            <span data-i18n="portal_btn">request partner credentials</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ODM, Supply Chain & Corporate Governance -->
+    <section id="enterprise">
+      <div class="container">
+        <div class="sec-eyebrow" data-i18n="odm_eyebrow">corporate governance &amp; global supply chain</div>
+        <h2 class="sec-title" data-i18n="odm_title">Engineered for global scale, regulatory clarity &amp; quality assurance.</h2>
+        <p class="sec-desc" data-i18n="odm_desc">
+          viuvix operates under a US-registered LLC structure separating Intellectual Property &amp; SaaS licensing from global hardware trading and direct 3PL fulfillment out of Hong Kong / Shenzhen.
+        </p>
+
+        <div class="corp-grid" id="contact">
+          <div class="corp-card">
+            <h3 data-i18n="odm_c1_t">ODM Manufacturing &amp; R&amp;D Partners</h3>
+            <ul class="corp-list">
+              <li data-i18n="odm_l1"><strong>Optical &amp; Power Tier:</strong> Genuine Sony Micro-OLED Birdbath platforms with valid IEC 62471, IEC 62368-1, FCC Part 15B &amp; CE-EMC reports, plus passive 65W PD splitters.</li>
+              <li data-i18n="odm_l2"><strong>BLE Wellness Tier:</strong> General-wellness postural &amp; graphene warmth devices with documented open BLE GATT UUID protocols, NTC ≤ 44°C protection, and UN38.3 / MSDS certification.</li>
+              <li data-i18n="odm_l3"><strong>Quality Standard:</strong> Pre-shipment 100% functional burn-in inspection (QIMA / SGS) and FOC warranty buffer agreements.</li>
+            </ul>
+          </div>
+
+          <div class="corp-card">
+            <h3 data-i18n="odm_c2_t">Direct Corporate Contact</h3>
+            <ul class="corp-list">
+              <li data-i18n="con_l1"><strong>ODM Supply Chain &amp; Engineering Samples:</strong><br /><a href="mailto:partners@viuvix.com" style="color:var(--gold-bright);">partners@viuvix.com</a></li>
+              <li data-i18n="con_l2"><strong>Enterprise B2B Pilots &amp; Institutional Inquiries:</strong><br /><a href="mailto:info@viuvix.com" style="color:var(--gold-bright);">info@viuvix.com</a></li>
+              <li data-i18n="con_l3"><strong>Jurisdiction &amp; IP Notice:</strong><br />VIUVIX™ trademark, viuvix os™ native software, and B2B proximity architecture are proprietary assets managed under US LLC governance. Technical specifications and BLE integration SDKs are shared under Mutual NDA.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="wordmark" style="font-size:1.05rem; margin-bottom:6px;">VIUVIX</div>
+          <div data-i18n="foot_sub">Smart Space Platform · viuvix.com</div>
+        </div>
+        <div style="text-align:right;">
+          <div>© 2026 VIUVIX · US LLC Operations. All rights reserved.</div>
+          <div style="color:var(--gold); margin-top:4px;">partners@viuvix.com · info@viuvix.com</div>
+        </div>
+      </div>
+      <div class="safety-note" data-i18n="foot_safety">
+        Safety &amp; General Wellness Notice: viuvix products are designed exclusively for seated or reclined stationary environments and indoor walk/transit mode with display pixels off. Strictly prohibited while driving motor vehicles, cycling, or operating transport on public roads. All viuvix pulse modules are non-medical general wellness and postural comfort accessories.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const I18N = {
+      en: {
+        nav_eco: "ecosystem",
+        nav_partners: "viuvix partners",
+        nav_odm: "odm & enterprise",
+        nav_contact: "contact",
+        hero_badge: "viuvix os native android spatial core · b2b & odm partner rollout",
+        hero_title: "Integrated multisensory technology to transform every moment into a private 150" space.",
+        hero_slogan: "“your space, always.”",
+        hero_lead: "viuvix turns any compatible Android smartphone into the sole processing brain and pure-black OLED blind touchpad for ultra-light passive Micro-OLED eyewear, synchronized BLE postural comfort, and proximity-triggered B2B hospitality portals.",
+        cta_primary: "enterprise & odm inquiries",
+        cta_secondary: "viuvix partners · slot #1 saas",
+        m1: "Dual Sony Micro-OLED optical workspace · zero battery on head",
+        m2: "Native Android dual-screen engine, 16:9 widescreen & B2B PIN Kiosk",
+        m3: "Coordinated postural & graphene thermal comfort (4-4-6 offline calm)",
+        m4: "Centralized IP licensing, global SaaS & direct Shenzhen/HK supply chain",
+        eco_eyebrow: "modular architecture · v1.4",
+        eco_title: "One spatial software core. Purpose-built passive & BLE modules.",
+        eco_desc: "By consolidating computing and blind haptic navigation inside the smartphone, viuvix eliminates external proprietary controllers while maintaining low regulatory friction across global markets.",
+        tag_active: "native android",
+        tag_optics: "passive usb-c",
+        tag_power: "charge & play",
+        tag_5in1: "5-in-1 wireless",
+        c_os_desc: "Proprietary dual-display spatial operating system. Features a pure-black (#000000) OLED blind touchpad calibrated for one-hand vertical grip, automatic 16:9 widescreen orchestration, offline cinema & calm landscapes, BYO-AI bridge, and 4-digit PIN B2B Kiosk Mode.",
+        c_view_desc: "100% passive tethered eyewear powered via 5V USB-C DisplayPort Alt Mode. Equipped with genuine Sony Micro-OLED 1080p panels, independent 0.0D to -5.0D myopia dials, directional open-ear audio, USB voice microphone, and reinforced detachable USB-C cable.",
+        c_link_desc: "Matte aluminum passive USB-C power-and-video splitter delivering uninterrupted 1080p DisplayPort video to viuvix view while simultaneously fast-charging the host smartphone up to 65W PD on long-haul flights or workdays.",
+        c_neck_desc: "360° ergonomic anti-head-drop collar with adjustable chin support, passive vertical air-gap cooling channels in Ice-Silk fabric, quick-release breakaway seat strap (>5 kg), silent micro-vibration, and NTC-regulated graphene nape warmth.",
+        c_duo_desc: "Flat-pack wireless twin bands (~320 g pair, 18–48 cm fit) with dorsal Top-Pod electronics capsule (zero circuitry under the sole). Delivers quiet sequential waves and gentle graphene warmth across feet/arches (over socks), calves, thighs, forearms, or shoulders.",
+        c_spot_desc: "viuvix spot pairs pre-certified multi-year BLE micro-beacons and tabletop NFC/QR acrylic plates for instant venue detection (plus zero-hardware cabin W-IFE in aviation). viuvix care supplies hypoallergenic disposable B2B hygiene kits.",
+        p_eyebrow: "viuvix.com/partners · proximity b2b saas",
+        p_title: "Exclusive Slot #1 for real physical spaces. Zero permanent ads.",
+        p_desc: "When a guest enters a subscribed venue, viuvix os elevates that host's live service portal to Slot #1 in institutional Navy & Champagne Gold—and restores a 100% clean personal desktop the moment they leave.",
+        v1_t: "airlines · in-flight",
+        v1_d: "Zero aircraft hardware. Hybrid W-IFE catalog, crew PA Priority Mode, onboard bar & duty free, and connecting gate status.",
+        v2_t: "vip lounges · airport",
+        v2_d: "Silent lens boarding alerts, live flight board, seat-delivered dining & bar orders, shower suites, and pre-flight calm.",
+        v3_t: "5★ & boutique hotels",
+        v3_d: "In-room wellness, ceiling cinema with silent warm light alarm, gourmet room service, spa upgrades, and secure check-out guest wipe.",
+        v4_t: "waiting lounges",
+        v4_d: "Premium dental, medical, aesthetic & private banking lounges. Stress-free silent turn alerts, 4-4-6 offline calm, and sanitized Kiosk kits.",
+        v5_t: "automotive · mobility",
+        v5_d: "Strictly for passengers or parked/charging EVs. Anti-motion-sickness frame, EV wait timer, interactive manual, and on-demand roadside help.",
+        portal_h: "viuvix partners SaaS Intranet (Pilot Access)",
+        portal_p: "Subscribed enterprise operators manage live menus, service links, and anonymous session metrics in real time without app recompilation. Request B2B pilot credentials below.",
+        portal_btn: "request partner credentials",
+        odm_eyebrow: "corporate governance & global supply chain",
+        odm_title: "Engineered for global scale, regulatory clarity & quality assurance.",
+        odm_desc: "viuvix operates under a US-registered LLC structure separating Intellectual Property & SaaS licensing from global hardware trading and direct 3PL fulfillment out of Hong Kong / Shenzhen.",
+        odm_c1_t: "ODM Manufacturing & R&D Partners",
+        odm_l1: "<strong>Optical & Power Tier:</strong> Genuine Sony Micro-OLED Birdbath platforms with valid IEC 62471, IEC 62368-1, FCC Part 15B & CE-EMC reports, plus passive 65W PD splitters.",
+        odm_l2: "<strong>BLE Wellness Tier:</strong> General-wellness postural & graphene warmth devices with documented open BLE GATT UUID protocols, NTC ≤ 44°C protection, and UN38.3 / MSDS certification.",
+        odm_l3: "<strong>Quality Standard:</strong> Pre-shipment 100% functional burn-in inspection (QIMA / SGS) and FOC warranty buffer agreements.",
+        odm_c2_t: "Direct Corporate Contact",
+        con_l1: "<strong>ODM Supply Chain & Engineering Samples:</strong><br /><a href='mailto:partners@viuvix.com' style='color:var(--gold-bright);'>partners@viuvix.com</a>",
+        con_l2: "<strong>Enterprise B2B Pilots & Institutional Inquiries:</strong><br /><a href='mailto:info@viuvix.com' style='color:var(--gold-bright);'>info@viuvix.com</a>",
+        con_l3: "<strong>Jurisdiction & IP Notice:</strong><br />VIUVIX™ trademark, viuvix os™ native software, and B2B proximity architecture are proprietary assets managed under US LLC governance. Technical specifications and BLE integration SDKs are shared under Mutual NDA.",
+        foot_sub: "Smart Space Platform · viuvix.com",
+        foot_safety: "Safety & General Wellness Notice: viuvix products are designed exclusively for seated or reclined stationary environments and indoor walk/transit mode with display pixels off. Strictly prohibited while driving motor vehicles, cycling, or operating transport on public roads. All viuvix pulse modules are non-medical general wellness and postural comfort accessories."
+      },
+      es: {
+        nav_eco: "ecosistema",
+        nav_partners: "viuvix partners",
+        nav_odm: "odm y empresas",
+        nav_contact: "contacto",
+        hero_badge: "viuvix os núcleo espacial nativo android · despliegue b2b y alianzas odm",
+        hero_title: "Tecnología multisensorial integrada para transformar cada momento en un espacio privado de 150".",
+        hero_slogan: "«tu espacio, siempre.»",
+        hero_lead: "viuvix convierte cualquier smartphone Android compatible en el único cerebro y touchpad ciego OLED en negro puro para gafas Micro-OLED pasivas ultralivianas, confort postural térmico BLE sincronizado y portales B2B activados por cercanía.",
+        cta_primary: "contacto empresas y odm",
+        cta_secondary: "viuvix partners · saas puesto #1",
+        m1: "Doble panel Sony Micro-OLED · cero batería en la cabeza",
+        m2: "Motor nativo Android de pantalla dual, 16:9 automático y Modo Kiosco PIN",
+        m3: "Confort postural y relajación térmica de grafeno (Calma 4-4-6 offline)",
+        m4: "Estructura LLC en EE. UU.: licencias IP, SaaS global y cadena directa HK/SZ",
+        eco_eyebrow: "arquitectura modular · v1.4",
+        eco_title: "Un único cerebro espacial. Módulos pasivos y BLE de baja fricción.",
+        eco_desc: "Al centralizar el procesamiento y el mando háptico ciego en el teléfono móvil, viuvix elimina controles propietarios externos y simplifica radicalmente la escalabilidad B2C y B2B.",
+        tag_active: "android nativo",
+        tag_optics: "usb-c pasivo",
+        tag_power: "carga y video",
+        tag_5in1: "5-en-1 inalámbrico",
+        c_os_desc: "Sistema espacial nativo de pantalla dual con touchpad ciego OLED (#000000) calibrado para agarre vertical a una mano, panorama 16:9 automático, cine y paisajes de calma offline, puente BYO-AI y Modo Kiosco B2B con PIN.",
+        c_view_desc: "Gafas 100% pasivas por cable USB-C 5V DisplayPort Alt Mode. Doble panel original Sony Micro-OLED 1080p, ajuste de dioptrías de 0.0D a -5.0D por ojo, audio direccional open-ear, micrófono USB y cable desmontable reforzado.",
+        c_link_desc: "Divisor pasivo USB-C en aluminio negro mate que transmite video 1080p continuo hacia viuvix view mientras carga simultáneamente el smartphone hasta 65W PD en vuelos largos o jornadas de trabajo.",
+        c_neck_desc: "Collar ergonómico 360° anti-cabeceo con sostén frontal de mentón, canales de aireación pasiva air-gap en tela Ice-Silk, correa trasera con hebilla breakaway (>5 kg), micro-vibración silenciosa y calor de grafeno NTC en nuca.",
+        c_duo_desc: "Par de bandas gemelas inalámbricas (~320 g el par, ajuste 18–48 cm) con cápsula electrónica dorsal Top-Pod (cero circuitos bajo la planta). Ondas suaves y tibieza de grafeno en pies/arco (sobre medias), pantorrillas, muslos, brazos u hombros.",
+        c_spot_desc: "viuvix spot combina micro-balizas BLE pre-certificadas y placas acrílicas NFC/QR para detección instantánea en tierra (y red W-IFE sin hardware en aviones). viuvix care provee insumos descartables hipoalergénicos B2B.",
+        p_eyebrow: "viuvix.com/partners · saas b2b por cercanía",
+        p_title: "Puesto #1 exclusivo para espacios físicos reales. Cero publicidad fija.",
+        p_desc: "Al ingresar a un espacio adherido, viuvix os posiciona el portal del anfitrión en el Puesto #1 en Azul Marino y Dorado, y restaura el escritorio personal 100% limpio apenas la persona se retira.",
+        v1_t: "aerolíneas · en vuelo",
+        v1_d: "Cero hardware en el avión. Catálogo local W-IFE, Priority Mode ante anuncios PA, venta a bordo, duty free y conexiones.",
+        v2_t: "salas vip · aeropuerto",
+        v2_d: "Aviso silencioso de embarque en lentes, tablero de vuelos, pedidos gastronómicos al sillón, reserva de duchas y calma pre-vuelo.",
+        v3_t: "hoteles 5★ y boutique",
+        v3_d: "Bienestar en suite, proyección en techo con alarma luminosa silenciosa, room service, spa y borrado seguro al check-out.",
+        v4_t: "salas de espera",
+        v4_d: "Clínicas médicas, odontológicas, centros estéticos y banca privada. Aviso silencioso de turno, Calma 4-4-6 offline y kits higienizados.",
+        v5_t: "automotriz · movilidad",
+        v5_d: "Exclusivo acompañante o vehículo estacionado (Modo Park / carga EV). Marco anti-mareo, manual interactivo y auxilio vial a demanda.",
+        portal_h: "Intranet SaaS viuvix partners (Acceso Pilotos)",
+        portal_p: "Cada empresa abonada autogestiona en vivo sus botones, menús y métricas anónimas sin recompilar la aplicación. Solicitá credenciales corporativas de piloto.",
+        portal_btn: "solicitar acceso partners",
+        odm_eyebrow: "gobierno societario y cadena de suministro global",
+        odm_title: "Diseñado para escala internacional, claridad regulatoria y calidad total.",
+        odm_desc: "viuvix opera bajo estructura de LLC en Estados Unidos separando Propiedad Intelectual y licencias SaaS de la operación comercial global con despacho 3PL directo desde Hong Kong / Shenzhen.",
+        odm_c1_t: "Alianzas de Fabricación ODM e I+D",
+        odm_l1: "<strong>Nivel Óptico y Energía:</strong> Plataformas Birdbath Sony Micro-OLED genuinas con reportes vigentes IEC 62471, IEC 62368-1, FCC Part 15B y CE-EMC, más divisores pasivos 65W PD.",
+        odm_l2: "<strong>Nivel Bienestar BLE:</strong> Dispositivos de confort postural y calor de grafeno con protocolo BLE GATT abierto documentado, corte físico NTC ≤ 44°C y certificación UN38.3 / MSDS.",
+        odm_l3: "<strong>Estándar de Calidad:</strong> Inspección funcional 100% con prueba burn-in previa al embarque (QIMA / SGS) y acuerdos de stock FOC de garantía.",
+        odm_c2_t: "Contacto Corporativo Directo",
+        con_l1: "<strong>Cadena de Suministro ODM y Muestras de Ingeniería:</strong><br /><a href='mailto:partners@viuvix.com' style='color:var(--gold-bright);'>partners@viuvix.com</a>",
+        con_l2: "<strong>Pilotos Corporativos B2B y Consultas Institucionales:</strong><br /><a href='mailto:info@viuvix.com' style='color:var(--gold-bright);'>info@viuvix.com</a>",
+        con_l3: "<strong>Jurisdicción y Propiedad Intelectual:</strong><br />La marca VIUVIX™, el software nativo viuvix os™ y la arquitectura B2B por proximidad son activos administrados bajo legislación de LLC en EE. UU. Los pliegos profundos y SDKs BLE se comparten bajo NDA mutuo.",
+        foot_sub: "Plataforma Smart Space · viuvix.com",
+        foot_safety: "Aviso de Seguridad y Bienestar General: viuvix está diseñado exclusivamente para uso sentado o recostado en entornos estacionarios y modo caminata interior con píxeles apagados. Estrictamente prohibido al conducir vehículos, bicicletas o circular en vía pública. Toda la línea viuvix pulse corresponde a accesorios de bienestar general y confort postural no médicos."
+      },
+      pt: {
+        nav_eco: "ecossistema",
+        nav_partners: "viuvix partners",
+        nav_odm: "odm e empresas",
+        nav_contact: "contato",
+        hero_badge: "viuvix os núcleo espacial nativo android · expansão b2b e parcerias odm",
+        hero_title: "Tecnologia multissensorial integrada para transformar cada momento em um espaço privado de 150".",
+        hero_slogan: "«seu espaço, sempre.»",
+        hero_lead: "viuvix transforma qualquer smartphone Android compatível no único cérebro e touchpad cego OLED em preto puro para óculos Micro-OLED passivos ultraleves, conforto postural térmico BLE sincronizado e portais B2B por proximidade.",
+        cta_primary: "contato empresas e odm",
+        cta_secondary: "viuvix partners · saas posto #1",
+        m1: "Duplo painel Sony Micro-OLED · zero bateria na cabeça",
+        m2: "Motor nativo Android dual-screen, 16:9 automático e Modo Quiosque PIN",
+        m3: "Conforto postural e aquecimento suave de grafeno (Calma 4-4-6 offline)",
+        m4: "Estrutura LLC nos EUA: licenças de IP, SaaS global e logística direta HK/SZ",
+        eco_eyebrow: "arquitetura modular · v1.4",
+        eco_title: "Um único núcleo espacial. Módulos passivos e BLE sob medida.",
+        eco_desc: "Ao consolidar o processamento e a navegação tátil cega no celular, viuvix elimina controles externos proprietários e reduz o atrito regulatório global.",
+        tag_active: "android nativo",
+        tag_optics: "usb-c passivo",
+        tag_power: "carga e vídeo",
+        tag_5in1: "5-em-1 sem fio",
+        c_os_desc: "Sistema espacial nativo de tela dupla com touchpad cego OLED (#000000) calibrado para uso vertical com uma mão, panorama 16:9 automático, cinema e paisagens offline, ponte BYO-AI e Modo Quiosque B2B com PIN.",
+        c_view_desc: "Óculos 100% passivos via cabo USB-C 5V DisplayPort Alt Mode. Painéis originais Sony Micro-OLED 1080p, ajuste de dioptria de 0.0D a -5.0D por olho, áudio open-ear, microfone USB e cabo destacável reforçado.",
+        c_link_desc: "Divisor passivo USB-C em alumínio fosco que envia vídeo 1080p contínuo ao viuvix view enquanto carrega o smartphone até 65W PD em voos longos ou trabalho.",
+        c_neck_desc: "Colar ergonômico 360° com apoio frontal de queixo, canais de ventilação passiva air-gap em tecido Ice-Silk, fivela traseira breakaway (>5 kg), micro-vibração silenciosa e calor de grafeno NTC na nuca.",
+        c_duo_desc: "Par de faixas gêmeas sem fio (~320 g o par, ajuste 18–48 cm) com cápsula dorsal Top-Pod (zero circuitos sob a planta do pé). Ondas suaves e calor de grafeno nos pés (sobre meias), panturrilhas, coxas, braços ou ombros.",
+        c_spot_desc: "viuvix spot une micro-beacons BLE pré-certificados e placas acrílicas NFC/QR para detecção imediata em terra (e rede W-IFE sem hardware em aviões). viuvix care fornece kits descartáveis hipoalergênicos B2B.",
+        p_eyebrow: "viuvix.com/partners · saas b2b por proximidade",
+        p_title: "Posto #1 exclusivo para espaços físicos reais. Zero anúncios fixos.",
+        p_desc: "Ao entrar em um local parceiro, o viuvix os eleva o portal do anfitrião ao Posto #1 em Azul-Marinho e Dourado, restaurando a área pessoal 100% limpa ao sair.",
+        v1_t: "companhias aéreas · em voo",
+        v1_d: "Zero hardware na aeronave. Catálogo W-IFE local, Priority Mode para anúncios da tripulação, serviço de bordo, duty free e conexões.",
+        v2_t: "salas vip · aeroporto",
+        v2_d: "Alerta silencioso de embarque nas lentes, painel de voos, gastronomia na poltrona, reserva de duchas e calma pré-embarque.",
+        v3_t: "hotéis 5★ e boutique",
+        v3_d: "Bem-estar na suíte, cinema no teto com alarme luminoso silencioso, room service, spa e limpeza segura de sessão no check-out.",
+        v4_t: "salas de espera",
+        v4_d: "Clínicas médicas, odontológicas, centros estéticos e private banking. Alerta silencioso de atendimento, Calma 4-4-6 offline e kits higienizados.",
+        v5_t: "automotivo · mobilidade",
+        v5_d: "Exclusivo para passageiros ou veículo estacionado (Modo Park / recarga EV). Moldura anti-enjoo, manual interativo e auxílio sob demanda.",
+        portal_h: "Intranet SaaS viuvix partners (Acesso Piloto)",
+        portal_p: "Operadores corporativos gerenciam menus, links de serviço e métricas anônimas ao vivo sem recompilar o app. Solicite credenciais B2B abaixo.",
+        portal_btn: "solicitar acesso partners",
+        odm_eyebrow: "governança corporativa e cadeia de suprimentos global",
+        odm_title: "Projetado para escala global, clareza regulatória e garantia de qualidade.",
+        odm_desc: "A viuvix opera sob estrutura de LLC nos Estados Unidos separando Propriedade Intelectual e licenças SaaS da operação comercial global com logística 3PL direta a partir de Hong Kong / Shenzhen.",
+        odm_c1_t: "Parceiros de Manufatura ODM e P&D",
+        odm_l1: "<strong>Camada Óptica e Energia:</strong> Plataformas Birdbath Sony Micro-OLED genuínas com relatórios IEC 62471, IEC 62368-1, FCC Part 15B e CE-EMC válidos, além de divisores passivos 65W PD.",
+        odm_l2: "<strong>Camada de Bem-Estar BLE:</strong> Dispositivos de conforto postural e calor de grafeno com protocolo BLE GATT aberto documentado, proteção NTC ≤ 44°C e certificação UN38.3 / MSDS.",
+        odm_l3: "<strong>Padrão de Qualidade:</strong> Inspeção funcional 100% com teste burn-in pré-embarque (QIMA / SGS) e acordos de reposição FOC.",
+        odm_c2_t: "Contato Corporativo Direto",
+        con_l1: "<strong>Cadeia de Suprimentos ODM e Amostras de Engenharia:</strong><br /><a href='mailto:partners@viuvix.com' style='color:var(--gold-bright);'>partners@viuvix.com</a>",
+        con_l2: "<strong>Pilotos Corporativos B2B e Consultas Institucionais:</strong><br /><a href='mailto:info@viuvix.com' style='color:var(--gold-bright);'>info@viuvix.com</a>",
+        con_l3: "<strong>Jurisdição e Propriedade Intelectual:</strong><br />A marca VIUVIX™, o software nativo viuvix os™ e a arquitetura B2B por proximidade são ativos geridos sob governança de LLC nos EUA. Especificações técnicas e SDKs BLE são compartilhados sob NDA mútuo.",
+        foot_sub: "Plataforma Smart Space · viuvix.com",
+        foot_safety: "Aviso de Segurança e Bem-Estar Geral: os produtos viuvix são projetados exclusivamente para uso sentado ou reclinado em ambientes estacionários e caminhada interna com pixels desligados. Estritamente proibido ao dirigir veículos, pedalar ou transitar em vias públicas. Todos os módulos viuvix pulse são acessórios não médicos de conforto postural e bem-estar geral."
+      }
+    };
+
+    function setLang(lang) {
+      const dict = I18N[lang] || I18N.en;
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+      ["en", "es", "pt"].forEach((code) => {
+        const btn = document.getElementById("btn-" + code);
+        if (btn) btn.classList.toggle("active", code === lang);
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.location.pathname.toLowerCase().includes("partners")) {
+        const sec = document.getElementById("partners");
+        if (sec) setTimeout(() => sec.scrollIntoView({ behavior: "smooth" }), 180);
+      }
+    });
+  </script>
+</body>
+</html>
