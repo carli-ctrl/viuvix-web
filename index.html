@@ -497,7 +497,20 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-group">
-        <a href="#" class="wordmark">VIUVIX</a>
+        <a href="#" class="brand-logo" aria-label="VIUVIX Home"><svg class="brand-svg" viewBox="0 0 212 32" width="186" height="28" role="img" aria-label="VIUVIX">
+          <defs>
+            <linearGradient id="vvxGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#EAC987" />
+              <stop offset="100%" stop-color="#C9A96E" />
+            </linearGradient>
+          </defs>
+          <!-- Geometric spatial lens / pulse emblem -->
+          <polygon points="14,4 26,16 14,28 2,16" fill="none" stroke="url(#vvxGold)" stroke-width="1.35" />
+          <circle cx="14" cy="16" r="4.2" fill="none" stroke="#F5EFE6" stroke-width="1.2" />
+          <circle cx="14" cy="16" r="1.4" fill="#EAC987" />
+          <!-- Crisp vector wordmark -->
+          <text x="38" y="22.5" fill="#F5EFE6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16.5" font-weight="300" letter-spacing="6.5">VIUVIX</text>
+        </svg></a>
         <span class="cat-pill">smart space</span>
       </div>
       <div class="nav-right">
@@ -524,7 +537,7 @@
           <span class="status-dot"></span>
           <span data-i18n="hero_badge">viuvix os native android spatial core · b2b &amp; odm partner rollout</span>
         </div>
-        <h1 data-i18n="hero_title">Integrated multisensory technology to transform every moment into a private 150" space.</h1>
+        <h1 data-i18n="hero_title">Integrated multisensory technology to transform every moment into a private 150\" space.</h1>
         <p class="hero-slogan" data-i18n="hero_slogan">“your space, always.”</p>
         <p class="hero-lead" data-i18n="hero_lead">
           viuvix turns any compatible Android smartphone into the sole processing brain and pure-black OLED blind touchpad for ultra-light passive Micro-OLED eyewear, synchronized BLE postural comfort, and proximity-triggered B2B hospitality portals.
@@ -736,7 +749,18 @@
     <div class="container">
       <div class="footer-inner">
         <div>
-          <div class="wordmark" style="font-size:1.05rem; margin-bottom:6px;">VIUVIX</div>
+          <div style="margin-bottom:8px;"><svg class="brand-svg" viewBox="0 0 190 28" width="160" height="24" role="img" aria-label="VIUVIX">
+            <defs>
+              <linearGradient id="vvxGoldFoot" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#EAC987" />
+                <stop offset="100%" stop-color="#C9A96E" />
+              </linearGradient>
+            </defs>
+            <polygon points="12,3 22,14 12,25 2,14" fill="none" stroke="url(#vvxGoldFoot)" stroke-width="1.25" />
+            <circle cx="12" cy="14" r="3.6" fill="none" stroke="#F5EFE6" stroke-width="1.1" />
+            <circle cx="12" cy="14" r="1.2" fill="#EAC987" />
+            <text x="33" y="19.5" fill="#F5EFE6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="300" letter-spacing="5.5">VIUVIX</text>
+          </svg></div>
           <div data-i18n="foot_sub">Smart Space Platform · viuvix.com</div>
         </div>
         <div style="text-align:right;">
@@ -758,7 +782,7 @@
         nav_odm: "odm & enterprise",
         nav_contact: "contact",
         hero_badge: "viuvix os native android spatial core · b2b & odm partner rollout",
-        hero_title: "Integrated multisensory technology to transform every moment into a private 150" space.",
+        hero_title: "Integrated multisensory technology to transform every moment into a private 150\" space.",
         hero_slogan: "“your space, always.”",
         hero_lead: "viuvix turns any compatible Android smartphone into the sole processing brain and pure-black OLED blind touchpad for ultra-light passive Micro-OLED eyewear, synchronized BLE postural comfort, and proximity-triggered B2B hospitality portals.",
         cta_primary: "enterprise & odm inquiries",
@@ -816,7 +840,7 @@
         nav_odm: "odm y empresas",
         nav_contact: "contacto",
         hero_badge: "viuvix os núcleo espacial nativo android · despliegue b2b y alianzas odm",
-        hero_title: "Tecnología multisensorial integrada para transformar cada momento en un espacio privado de 150".",
+        hero_title: "Tecnología multisensorial integrada para transformar cada momento en un espacio privado de 150\".",
         hero_slogan: "«tu espacio, siempre.»",
         hero_lead: "viuvix convierte cualquier smartphone Android compatible en el único cerebro y touchpad ciego OLED en negro puro para gafas Micro-OLED pasivas ultralivianas, confort postural térmico BLE sincronizado y portales B2B activados por cercanía.",
         cta_primary: "contacto empresas y odm",
@@ -874,7 +898,7 @@
         nav_odm: "odm e empresas",
         nav_contact: "contato",
         hero_badge: "viuvix os núcleo espacial nativo android · expansão b2b e parcerias odm",
-        hero_title: "Tecnologia multissensorial integrada para transformar cada momento em um espaço privado de 150".",
+        hero_title: "Tecnologia multissensorial integrada para transformar cada momento em um espaço privado de 150\".",
         hero_slogan: "«seu espaço, sempre.»",
         hero_lead: "viuvix transforma qualquer smartphone Android compatível no único cérebro e touchpad cego OLED em preto puro para óculos Micro-OLED passivos ultraleves, conforto postural térmico BLE sincronizado e portais B2B por proximidade.",
         cta_primary: "contato empresas e odm",
@@ -944,6 +968,11 @@
     }
 
     window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const qLang = (params.get("lang") || "").toLowerCase();
+      if (["en", "es", "pt"].includes(qLang)) {
+        setLang(qLang);
+      }
       if (window.location.pathname.toLowerCase().includes("partners")) {
         const sec = document.getElementById("partners");
         if (sec) setTimeout(() => sec.scrollIntoView({ behavior: "smooth" }), 180);
